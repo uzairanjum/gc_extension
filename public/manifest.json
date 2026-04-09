@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Google Business Info Scraper",
+  "version": "1.0.0",
+  "description": "Scrape business information from Google Maps and export to CSV",
+  "permissions": ["scripting", "tabs"],
+  "host_permissions": [
+    "https://www.google.com/*",
+    "https://maps.google.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Google Business Scraper"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

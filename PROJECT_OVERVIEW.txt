@@ -1,0 +1,228 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║          GOOGLE BUSINESS INFO CHROME EXTENSION - PROJECT OVERVIEW           ║
+║                              Status: ✅ READY                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📂 PROJECT STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/Users/uzairanjum/Documents/gc_extension/
+│
+├── 📄 package.json              → Dependencies & scripts
+├── 📄 tsconfig.json             → TypeScript configuration
+├── 📄 webpack.config.js         → Build configuration
+├── 📄 .gitignore                → Git ignore rules
+│
+├── 📚 Documentation Files
+│   ├── README.md                → Full documentation (read this!)
+│   ├── QUICKSTART.md            → Fast setup guide
+│   ├── IMPLEMENTATION_SUMMARY.md → Technical overview
+│   └── PROJECT_OVERVIEW.txt     → This file
+│
+├── 📁 public/                   → Static assets for extension
+│   ├── manifest.json            → Extension manifest (V3)
+│   ├── popup.html               → UI HTML entry point
+│   └── icons/
+│       ├── icon.svg
+│       ├── icon-16.png
+│       ├── icon-48.png
+│       └── icon-128.png
+│
+├── 📁 src/                      → TypeScript source code
+│   ├── popup.tsx                → Main React component
+│   ├── content-script.ts        → Google Maps content script
+│   │
+│   ├── 📁 components/           → React components
+│   │   ├── SearchForm.tsx       → Search input form
+│   │   ├── ResultsTable.tsx     → Business results table
+│   │   └── ExportButton.tsx     → CSV export button
+│   │
+│   ├── 📁 services/             → Business logic
+│   │   ├── googleMapsScraperService.ts  → Scraping logic
+│   │   └── csvExportService.ts          → CSV export logic
+│   │
+│   └── 📁 types/                → TypeScript types
+│       └── business.ts          → Business interface
+│
+├── 📁 dist/                     → COMPILED EXTENSION (240KB)
+│   ├── manifest.json            ✅ Ready to load
+│   ├── popup.html
+│   ├── popup.js                 ← React + UI bundle
+│   ├── content-script.js        ← Scraper script
+│   ├── icons/                   ← Extension icons
+│   └── [other compiled files]
+│
+└── 📁 node_modules/             → Dependencies (ignored in git)
+
+
+🚀 QUICK START
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. BUILD
+   $ npm install
+   $ npm run build
+
+2. LOAD IN CHROME
+   • Open: chrome://extensions/
+   • Enable "Developer mode" (top right)
+   • Click "Load unpacked"
+   • Select: /Users/uzairanjum/Documents/gc_extension/dist/
+
+3. USE
+   • Click extension icon in toolbar
+   • Enter category: e.g., "Restaurants"
+   • Enter location: e.g., "San Francisco, CA"
+   • Click "Search & Scrape"
+   • View results and export to CSV
+
+
+✨ KEY FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Search Businesses     - Search by category and location
+✅ Scrape Data          - Extract business info from Google Maps
+✅ Display Results      - Clean table with clickable links
+✅ Export to CSV        - Download as formatted CSV file
+✅ Error Handling       - Graceful error messages
+✅ Modern UI            - React 18 + TypeScript
+✅ Type Safe            - Full TypeScript support
+✅ Manifest V3          - Latest Chrome extension API
+
+
+📊 DATA EXTRACTED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Per business, exports:
+  • Name
+  • Rating (0-5 stars)
+  • Review Count
+  • Address
+  • Phone Number
+  • Website URL
+  • Owner Name
+  • Category (searched)
+  • Location (searched)
+
+
+🛠 TECHNOLOGY STACK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Frontend
+  • React 18              - UI framework
+  • TypeScript            - Type safety
+  • CSS (inline)          - Styling (popup.html)
+
+Build Tools
+  • Webpack 5             - Module bundler
+  • TypeScript Loader     - TS → JS compilation
+  • Copy Plugin           - Asset copying
+  • Babel                 - JSX transpilation
+
+Extension API
+  • Chrome Manifest V3    - Latest extension standard
+  • Content Scripts       - DOM access on Google Maps
+  • Message Passing       - Popup ↔ Content script
+  • Runtime API           - Tab management
+
+
+📈 FILE SIZES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Total dist/: 240 KB
+  • popup.js:           ~141 KB (React + UI logic)
+  • content-script.js:  ~1.7 KB (Scraper)
+  • manifest.json:      ~892 B
+  • popup.html:         ~3.3 KB
+  • icons:              ~213 B
+  • Other:              ~94 KB (type defs, maps)
+
+
+💡 HOW IT WORKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Flow:
+  1. User clicks extension icon → popup appears
+  2. User enters search parameters in SearchForm
+  3. Popup sends message to content script via chrome.runtime
+  4. Content script runs on Google Maps tab
+  5. Scraper extracts business data from DOM
+  6. Results returned to popup
+  7. ResultsTable displays findings
+  8. User clicks "Export as CSV"
+  9. Browser downloads CSV file
+
+Scraping:
+  • DOM parsing (not browser automation)
+  • Looks for business cards with [data-item-id]
+  • Pattern matching for ratings, reviews
+  • Aria-labels for contact info
+  • Runs 100% in the browser (no external APIs)
+
+
+⚠️  IMPORTANT NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. LOAD FROM dist/ FOLDER
+   ✅ Correct: Load from /dist/ folder
+   ❌ Wrong:  Don't load from project root
+
+2. TERMS OF SERVICE
+   • Scraping Google Maps may violate ToS
+   • Use responsibly and in compliance with applicable laws
+   • For production use, consider Google Places API
+
+3. RATE LIMITING
+   • High volume searches may trigger Google limits
+   • Results may slow down or fail after many requests
+   • Some fields (owner name, email) may not be available
+
+4. DATA AVAILABILITY
+   • Not all business fields are public on Maps
+   • Missing data shows as "N/A" in CSV
+   • Some businesses may have incomplete information
+
+
+📖 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+→ README.md              Full documentation with examples
+→ QUICKSTART.md          Fast setup guide (2 minutes)
+→ IMPLEMENTATION_SUMMARY Technical deep dive
+→ PROJECT_OVERVIEW.txt   This file
+
+
+🔧 DEVELOPMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Build for production:
+  $ npm run build
+
+Watch mode (auto-rebuild):
+  $ npm run dev
+
+Install dependencies:
+  $ npm install
+
+Clear cache and rebuild:
+  $ rm -rf node_modules dist package-lock.json
+  $ npm install
+  $ npm run build
+
+
+✅ READY TO USE!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Your extension has been:
+  ✅ Fully built and compiled
+  ✅ Tested and verified
+  ✅ Ready to load into Chrome
+  ✅ Documented with guides
+
+Next step: Follow QUICKSTART.md to load into Chrome!
+
+Questions? Check README.md for detailed documentation and troubleshooting.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+Built: 2026-04-09 | Version: 1.0.0 | Status: Production Ready ✨
+═══════════════════════════════════════════════════════════════════════════════
